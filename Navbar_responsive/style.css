@@ -1,0 +1,106 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family:  sans-serif;
+    background: midnightblue;
+    min-height: 100vh;
+}
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    padding: 14px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    position:sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo span{
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(135deg, royalblue
+    , mediumpurple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+ul{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+ul a{
+    color: lightsteelblue;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s ease;
+    position: relative;
+}
+ul a::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, royalblue, mediumpurple);
+    transition: 0.3s ease;
+}
+
+ul a:hover,ul a.active{
+    color: white;
+}
+ul a:hover::after,ul a.active::after{
+    width: 100%;
+}
+
+#menu-toggle{
+    display: none;
+}
+
+.hamburger{
+    display: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    background:none;
+    border:none;
+}
+
+@media(max-width: 700px){
+    .hamburger{
+        display: block;
+    }
+    ul{
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 20px 30px;
+        background: rgba(10, 14,26, 0.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        gap: 16px;
+        border-bottom: 1px solid rgba(225, 225, 225, 0.08);
+        transition: 0.3s ease;
+    }
+   ul a{
+        font-size: 18px;
+        display: block;
+        padding: 6px 0;
+    }
+    #menu-toggle:checked ~ ul{
+        display: flex;
+    }
+}
